@@ -56,18 +56,18 @@ An interactive AI-inspired Resume Analysis Dashboard designed to help job seeker
 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-resume-analyzer-dashboard.git
+git clone https://github.com/YashGPT-Dev/ats-resume-analyzer-dashboard.git
 ```
 
 2. Open the project folder
 
 ```bash
-cd ai-resume-analyzer-dashboard
+cd ats-resume-analyzer-dashboard
 ```
 
 3. Launch the application
 
-Open `index.html` in your browser.
+Open index.html in any modern web browser (Chrome, Edge, Firefox, or Brave).
 
 ## Future Improvements
 
