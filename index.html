@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Resume Analyzer Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom Scrollbar for sleek dark look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="h-full text-slate-100 flex overflow-hidden selection:bg-indigo-500 selection:text-white">
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between shrink-0">
+        <div>
+            <!-- Logo Section -->
+            <div class="h-16 flex items-center px-6 border-b border-slate-800 gap-3">
+                <div class="h-9 w-9 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm leading-tight tracking-wide">RESUME.AI</h1>
+                    <span class="text-xs text-indigo-400 font-medium">Enterprise Suite</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-4 space-y-1.5">
+                <button
+    class="nav-item"
+    data-tab="dashboard"
+    id="nav-dashboard-tab">
+                    <i class="fa-solid fa-cloud-arrow-up text-base w-5"></i>
+                    <span>Dashboard / Upload</span>
+                </button>
+                <button class="nav-item" data-tab="ats" id="nav-ats-tab">
+                    <i class="fa-solid fa-bullseye text-base w-5"></i>
+                    <span>ATS Scoring Match</span>
+                </button>
+                <button class="nav-item" data-tab="bullet-optimizer" id="nav-bullet-tab">
+                    <i class="fa-solid fa-wand-magic-sparkles text-base w-5"></i>
+                    <span>Bullet Optimizer</span>
+                </button>
+                <button class="nav-item" data-tab="recruiter" id="nav-recruiter-tab">
+                    <i class="fa-solid fa-users-viewfinder text-base w-5"></i>
+                    <span>Recruiter Mode</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer Status -->
+        <div class="p-4 border-t border-slate-800">
+            <div class="bg-slate-950 p-3 rounded-xl border border-slate-800/80 flex items-center gap-3">
+                <div class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </div>
+                <div class="text-xs">
+                    <p class="text-slate-300 font-medium">AI Engine v4.2.1</p>
+                    <p class="text-slate-500">Status: Operational</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINMENT ARCHITECTURE -->
+    <main class="flex-1 flex flex-col bg-slate-950 overflow-y-auto">
+        <!-- Top App Bar Global Header -->
+        <header class="h-16 border-b border-slate-800/80 px-8 flex items-center justify-between bg-slate-900/40 backdrop-blur-md sticky top-0 z-50">
+            <div class="flex items-center gap-3">
+                <h2 id="page-title" class="text-lg font-semibold tracking-tight text-slate-200">Dashboard & File Parsing</h2>
+                <span class="text-xs bg-slate-800 text-slate-400 font-mono px-2 py-0.5 rounded border border-slate-700">POST_ANALYSIS</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 bg-slate-800/60 px-3 py-1.5 rounded-lg border border-slate-700/60 text-xs text-slate-300">
+                    <i class="fa-solid fa-bolt text-amber-400"></i>
+                    <span>Premium Token Allocation: <strong>98,420 / 100k</strong></span>
+                </div>
+                <div class="h-8 w-px bg-slate-800"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right">
+                        <p class="text-xs font-medium text-slate-300">Senior Recruiter</p>
+                        <p class="text-[10px] text-slate-500">Talent Acquisition</p>
+                    </div>
+                    <div class="h-9 w-9 rounded-full bg-indigo-600 border border-indigo-400/20 flex items-center justify-center font-bold text-xs text-white">
+                        SR
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ROUTER CONTENT SCREEN CONTAINERS -->
+        <div class="p-8 max-w-7xl w-full mx-auto flex-1">
+            
+            <!-- SCREEN 1: DASHBOARD / UPLOAD TAB -->
+            <!-- DASHBOARD / UPLOAD TAB PANEL -->
+<section id="dashboard-tab" class="tab-content">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left Processing Control Box Container -->
+        <div class="lg:col-span-1 bg-slate-800/40 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 flex flex-col justify-between min-h-[380px]">
+            <div>
+                <h3 class="text-base font-semibold text-slate-100 flex items-center gap-2 mb-2">
+                    <i class="fas fa-cloud-upload-alt text-indigo-400"></i> Document Ingestion
+                </h3>
+                <p class="text-xs text-slate-400 mb-4 leading-relaxed">
+                    Upload your profile to parse technical core stack competencies and structural experience vectors.
+                </p>
+
+                <!-- Interactive Drag and Drop Operational Node Area -->
+                <div id="resume-dropzone" class="border-2 border-dashed border-slate-700 hover:border-indigo-500/60 bg-slate-900/40 hover:bg-indigo-600/[0.02] rounded-xl p-6 text-center cursor-pointer transition-all duration-300 group">
+                    <input type="file" id="resume-file-input" class="hidden" accept=".pdf,.docx">
+                    
+                    <!-- Form State: Default Empty View Container -->
+                    <div id="upload-form-state" class="space-y-2">
+                        <div class="w-10 h-10 bg-slate-800 rounded-lg flex items-center justify-center mx-auto mb-2 border border-slate-700 group-hover:scale-105 transition-transform duration-300">
+                            <i class="fas fa-file-invoice text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-200">Drag and drop your resume document here</p>
+                        <p class="text-xs text-slate-500 mt-1">Supports PDF, DOCX formatting types up to 15MB</p>
+                        <div class="mt-4 px-4 py-1.5 bg-slate-900 rounded-lg border border-slate-800 text-xs font-medium text-slate-300 group-hover:bg-slate-800">
+                            Browse Local Files
+                        </div>
+                    </div>
+
+                    <!-- Active File State: Selection Success Variant UI Panel -->
+                    <div id="active-file-state" class="hidden space-y-3 py-2">
+                        <div class="w-12 h-12 bg-indigo-500/10 rounded-xl flex items-center justify-center mx-auto border border-indigo-500/20 text-indigo-400">
+                            <i class="fas fa-file-pdf text-xl"></i>
+                        </div>
+                        <div class="max-w-[200px] mx-auto">
+                            <p id="selected-file-name" class="text-xs font-semibold text-slate-200 truncate">resume_compiled.pdf</p>
+                            <p class="text-[10px] text-emerald-400 font-medium mt-0.5 flex items-center justify-center gap-1">
+                                <i class="fas fa-check-circle"></i> Ready for compilation
+                            </p>
+                        </div>
+                        <button type="button" id="remove-file-btn" class="text-[11px] text-rose-400 hover:text-rose-300 underline font-medium transition-colors">
+                            Remove Document
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Action Trigger Execution CTA -->
+            <div class="mt-6">
+                <button type="button" id="run-analysis-btn" disabled class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 disabled:border-slate-800 border border-transparent text-white text-sm font-medium rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/10 disabled:shadow-none transition-all duration-300">
+                    <i class="fas fa-wand-magic-sparkles"></i> Execute Model Analysis
+                </button>
+            </div>
+        </div>
+
+        <!-- Right System Feedback / Metrics Monitoring Workspace Container -->
+        <div class="lg:col-span-2 space-y-6">
+            
+            <!-- Dashboard Loader Module: CSS Animated Processing Matrix Layout -->
+            <div id="dashboard-loader" class="hidden bg-slate-800/40 backdrop-blur-xl border border-slate-800 rounded-2xl p-12 flex flex-col items-center justify-center min-h-[380px] text-center">
+                <div class="relative w-14 h-14 mb-4">
+                    <div class="absolute inset-0 rounded-full border-4 border-indigo-500/10"></div>
+                    <div class="absolute inset-0 rounded-full border-4 border-transparent border-t-indigo-500 animate-spin"></div>
+                </div>
+                <h4 class="text-sm font-semibold text-slate-200 tracking-wide">Processing Document Vector Embeddings</h4>
+                <p class="text-xs text-slate-500 max-w-xs mt-1 leading-relaxed">
+                    Executing optical pattern layout extractions and categorizing semantic engineering tokens...
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+
+            <!-- Dashboard Analytics Results (Initially Hidden) -->
+            <div id="dashboard-results" class="hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Overall AI Score</h3>
+                            <span class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm font-bold">A+</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-slate-100 tracking-tight">84</span>
+                            <span class="text-slate-400 text-sm">/ 100</span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 text-xs text-emerald-400">
+                            <i class="fas fa-arrow-trend-up"></i>
+                            <span>Top 12% of applicants in your industry sector</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Impact Velocity</h3>
+                            <span class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                                <i class="fas fa-bolt-lightning text-sm"></i>
+                            </span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-slate-100 tracking-tight">Strong</span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 text-xs text-slate-400">
+                            <i class="fas fa-circle-check text-indigo-400"></i>
+                            <span>Action verbs and performance metrics are high</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Formatting Health</h3>
+                            <span class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400 text-xs font-bold">Fix</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-extrabold text-slate-100 tracking-tight">92%</span>
+                        </div>
+                        <div class="mt-4 flex items-center gap-2 text-xs text-amber-400">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <span>1 multi-column table layout issue detected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-slate-800/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm space-y-4">
+                        <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                            <i class="fas fa-user text-indigo-400 text-sm"></i>
+                            Extracted AI Profile Summary
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed bg-slate-900/50 p-4 rounded-xl border border-slate-800/80">
+                            Accomplished Senior Full-Stack Engineer with 6+ years of architecture-level experience driving enterprise SaaS product scaling. Demonstrated velocity in orchestrating high-performance distributed microservices using Node.js, Python, and Go, coupled with pixel-perfect responsive web single-page apps via React and Tailwind. Expert in automating zero-downtime CI/CD container topologies across globally accessible AWS infrastructure.
+                        </p>
+                    </div>
+                    <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm space-y-4">
+                        <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                            <i class="fas fa-tags text-indigo-400 text-sm"></i>
+                            Extracted Core Skills
+                        </h3>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">React.js</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">TypeScript</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">Node.js</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">Python</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">AWS Cloud</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">Docker/K8s</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">GraphQL API</span>
+                            <span class="px-2.5 py-1 bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 rounded-lg text-xs font-medium">CI/CD Pipeline</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: ATS SCORING ================= -->
+        <section id="ats-tab" class="tab-content hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-100 tracking-tight">ATS Optimization Engine</h2>
+                    <p class="text-sm text-slate-400">Evaluate alignment vector indexes against target company role listings</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                <!-- Left: Job Description Input -->
+                <div class="lg:col-span-3 bg-slate-800/40 border border-slate-800 rounded-2xl p-6 backdrop-blur-sm flex flex-col justify-between">
+                    <div class="space-y-4 w-full">
+                        <label for="job-desc-input" class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fas fa-file-invoice text-indigo-400 text-xs"></i> Target Job Description Requirement Matrix
+                        </label>
+                        <textarea id="job-desc-input" rows="12" class="w-full bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 rounded-xl p-4 text-sm text-slate-300 placeholder:text-slate-600 focus:outline-none transition-colors resize-none leading-relaxed" placeholder="Paste the target job description requirements here to run real-time structural match algorithms..."></textarea>
+                    </div>
+                    <div class="mt-6 flex justify-end">
+                        <button id="calculate-ats-btn" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-medium rounded-xl flex items-center gap-2 shadow-lg shadow-indigo-600/10 transition-all duration-300">
+                            <i class="fas fa-calculator"></i>
+Calculate Match
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ATS Scoring Results Column -->
+                <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold text-slate-100 flex items-center gap-2 mb-6">
+                            <i class="fas fa-chart-pie text-indigo-400"></i> ATS Analysis Report
+                        </h3>
+                        
+                        <div id="ats-empty-state" class="flex flex-col items-center justify-center py-12 text-center">
+                            <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center text-slate-500 mb-4 border border-slate-700">
+                                <i class="fas fa-bullseye text-xl"></i>
+                            </div>
+                            <p class="text-sm font-medium text-slate-400">No Analysis Performed Yet</p>
+                            <p class="text-xs text-slate-500 max-w-xs mt-1">Paste a job description on the left and click calculate to view your competitive ranking metrics.</p>
+                        </div>
+
+                        <div id="ats-loading-state" class="hidden text-center py-12">
+                            <div class="w-12 h-12 mx-auto border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
+                            <p class="text-sm text-slate-400 mt-4">Calculating ATS score...</p>
+                        </div> 
+
+                        <div id="ats-results-state" class="hidden space-y-6">
+                            <!-- Circular Progress Gauge -->
+                            <div class="flex flex-col items-center justify-center py-4">
+                                <div class="relative w-36 h-36 flex items-center justify-center">
+                                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="40"
+                                            stroke="currentColor"
+                                            stroke-width="8"
+                                            class="text-slate-700"
+                                            fill="transparent" />
+
+                                    <circle id="score-circle"
+                                            cx="50"
+                                            cy="50"
+                                            r="40"
+                                            stroke="currentColor"
+                                            stroke-width="8"
+                                            class="text-indigo-500"
+                                            fill="transparent"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                    <div class="absolute flex flex-col items-center justify-center">
+                                        <span id="score-text" class="text-3xl font-extrabold text-white">0%</span>
+                                        <span class="text-[10px] uppercase tracking-wider font-semibold text-emerald-400 mt-0.5">Strong Match</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Missing Keywords Grid -->
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Critical Missing Keywords</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium rounded-md flex items-center gap-1.5">
+                                        <i class="fas fa-times-circle text-[10px]"></i> CI/CD Pipelines
+                                    </span>
+                                    <span class="px-2.5 py-1 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium rounded-md flex items-center gap-1.5">
+                                        <i class="fas fa-times-circle text-[10px]"></i> Kubernetes
+                                    </span>
+                                    <span class="px-2.5 py-1 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium rounded-md flex items-center gap-1.5">
+                                        <i class="fas fa-times-circle text-[10px]"></i> Redis Caching
+                                    </span>
+                                    <span class="px-2.5 py-1 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium rounded-md flex items-center gap-1.5">
+                                        <i class="fas fa-times-circle text-[10px]"></i> System Architecture
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Detailed Gap Analysis -->
+                            <div class="space-y-3">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Core Evaluation Pillars</h4>
+                                <div class="space-y-2">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1">
+                                            <span class="text-slate-300">Technical Hard Skills</span>
+                                            <span class="text-slate-400">85%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                                            <div class="h-full bg-emerald-500 rounded-full" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1">
+                                            <span class="text-slate-300">Experience & Seniority Alignment</span>
+                                            <span class="text-slate-400">70%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                                            <div class="h-full bg-amber-500 rounded-full" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-medium mb-1">
+                                            <span class="text-slate-300">Soft Skills & Leadership Metrics</span>
+                                            <span class="text-slate-400">90%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                                            <div class="h-full bg-indigo-500 rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ats-results-footer" class="hidden border-t border-slate-800 mt-6 pt-4 text-center">
+                        <p class="text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                            <i class="fas fa-info-circle text-indigo-400"></i> Add the missing keywords to bump your alignment past 85%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             BULLET OPTIMIZER TAB
+             ========================================== -->
+        <section id="bullet-optimizer-tab" class="tab-content hidden">
+            <header>
+                <h2 class="text-2xl font-bold text-white tracking-tight">AI Bullet Optimizer</h2>
+                <p class="text-sm text-slate-400 mt-1">Transform weak work experience summaries into high-impact, metrics-driven STAR framework statements.</p>
+            </header>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+                <!-- Input Column -->
+                <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <h3 class="text-lg font-semibold text-slate-100 flex items-center gap-2">
+                        <i class="fas fa-edit text-indigo-400"></i> Input Raw Sentence
+                    </h3>
+                    <div class="space-y-1">
+                        <label for="raw-bullet-input" class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Draft Bullet Point</label>
+                        <textarea id="raw-bullet-input" rows="4" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 font-sans transition-all duration-300 resize-none" placeholder="e.g., I was in charge of fixing bugs in our application and writing code for new customer dashboards using React."></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button id="optimize-bullet-btn" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-medium rounded-xl flex items-center gap-2 shadow-lg shadow-indigo-600/10 transition-all duration-300">
+                            <i class="fas fa-wand-magic-sparkles"></i> Rewrite with AI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Column -->
+                <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-lg font-semibold text-slate-100 flex items-center gap-2 mb-6">
+                        <i class="fas fa-sparkles text-indigo-400"></i> STAR Tailored Recommendations
+                    </h3>
+
+                    <div id="optimizer-empty-state" class="flex flex-col items-center justify-center py-12 text-center">
+                        <div class="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mb-4 border border-slate-700">
+                            <i class="fas fa-magic text-slate-500 text-xl"></i>
+                        </div>
+                        <p class="text-sm font-medium text-slate-400">Ready for AI Optimization</p>
+                        <p class="text-xs text-slate-500 mt-1 max-w-xs">Enter a weak bullet point on the left to generate an achievement-oriented STAR statement.</p>
+                    </div>
+
+                    <div id="optimizer-loading" class="hidden flex-col items-center justify-center py-12 text-center">
+                        <div class="relative w-12 h-12 mb-4">
+                            <div class="w-12 h-12 rounded-full border-4 border-indigo-500/20 border-t-indigo-500 animate-spin"></div>
+                        </div>
+                        <p class="text-sm font-medium text-slate-300">Synthesizing STAR metrics...</p>
+                    </div>
+
+                    <div id="optimizer-results" class="hidden space-y-6">
+                        <!-- Score Improvement -->
+                        <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-medium text-slate-400">Impact Assessment</p>
+                                    <p class="text-sm font-semibold text-emerald-400">Strong Metric Integration Added</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 bg-emerald-500/20 text-emerald-400 rounded-lg text-xs font-bold font-mono">+45% Impact</span>
+                        </div>
+
+                        <!-- STAR Breakdown -->
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="text-xs font-semibold text-indigo-400 tracking-wider uppercase">Optimized Output (STAR Format)</label>
+                                    <button id="copy-bullet-btn" class="text-xs text-slate-400 hover:text-slate-200 flex items-center gap-1 transition-colors">
+                                        <i class="far fa-copy"></i> Copy
+                                    </button>
+                                </div>
+                                <div id="optimized-bullet-text" class="p-4 bg-slate-900/60 border border-slate-800 rounded-xl text-sm leading-relaxed text-slate-200 italic">
+                                    <!-- Dynamic Code Content -->
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <div class="p-3 bg-slate-900/40 border border-slate-800/80 rounded-xl">
+                                    <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Situation / Task</span>
+                                    <p id="star-situation" class="text-xs text-slate-300 font-medium"></p>
+                                </div>
+                                <div class="p-3 bg-slate-900/40 border border-slate-800/80 rounded-xl">
+                                    <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Action Taken</span>
+                                    <p id="star-action" class="text-xs text-slate-300 font-medium"></p>
+                                </div>
+                                <div class="p-3 bg-slate-900/40 border border-slate-800/80 rounded-xl col-span-2">
+                                    <span class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Measurable Result</span>
+                                    <p id="star-result" class="text-xs text-emerald-400 font-medium"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECRUITER MODE (BULK) TAB -->
+        <section id="recruiter-tab" class="tab-content hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-slate-800/20 border border-slate-800/80 rounded-2xl p-6">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-100">Recruiter Evaluation Hub</h2>
+                    <p class="text-sm text-slate-400 mt-0.5">Manage pipeline screening rankings and dynamic data anonymization pools.</p>
+                </div>
+                
+                <!-- Blind Hiring Toggle Card -->
+                <div class="flex items-center justify-between p-3 bg-slate-900/60 border border-slate-800 rounded-xl gap-4 min-w-[240px]">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold text-slate-200">Blind Hiring Mode</p>
+                            <p class="text-[10px] text-slate-500">Redact PII & bias risks</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="blind-mode-toggle" class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Pipeline Table Structure -->
+            <div class="bg-slate-800/40 backdrop-blur-xl border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-800/20">
+                    <span class="text-sm font-semibold text-slate-200">Top Candidate Matches</span>
+                    <div class="flex items-center gap-2">
+                        <select id="recruiter-filter" class="bg-slate-900 border border-slate-800 text-xs text-slate-300 rounded-lg px-3 py-1.5 focus:outline-none focus:border-indigo-500 font-medium">
+                            <option value="all">All Roles</option>
+                            <option value="software">Software Engineer</option>
+                            <option value="product">Product Manager</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-xs font-bold uppercase tracking-wider text-slate-400 bg-slate-900/40">
+                                <th class="py-3.5 px-6">Candidate Profile</th>
+                                <th class="py-3.5 px-6">Target Role</th>
+                                <th class="py-3.5 px-6">Match Index</th>
+                                <th class="py-3.5 px-6">Identified Key Stack</th>
+                                <th class="py-3.5 px-6 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recruiter-table-body" class="divide-y divide-slate-800/60 text-sm text-slate-300">
+                            <!-- Injected dynamically by JavaScript State -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* ==========================================================================
+   AI Resume Analyzer Dashboard - Production Stylesheet
+   ========================================================================== */
+
+/* --- Custom Scrollbar Styling --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a; /* bg-slate-900 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155; /* bg-slate-700 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5; /* accent-indigo-600 */
+}
+
+/* --- Base Input/Textarea Glow Resets --- */
+textarea:focus,
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); /* indigo focus ring shadow */
+}
+
+/* --- Navigation Active Transitions --- */
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-item.active {
+  position: relative;
+}
+
+/* --- Drag & Drop Interactive Glow Effects --- */
+#resume-dropzone {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#resume-dropzone:hover {
+  border-color: rgba(99, 102, 241, 0.6);
+  background-color: rgba(99, 102, 241, 0.02);
+}
+/* --- ATS Circular Score Gauge Engine --- */
+.radial-gauge-container {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+
+#score-circle {
+  /* 2 * PI * r (r=40) = 251.327 */
+  stroke-dasharray: 251.327;
+  stroke-dashoffset: 251.327; /* Initially empty */
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Table Rows Hover Accent Line --- */
+#recruiter-table-body tr {
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+/* --- Global Utilities for Micro-Interactions --- */
+.btn-animate {
+  transition:
+    transform 0.1s ease,
+    background-color 0.2s ease;
+}
+
+.btn-animate:active {
+  transform: scale(0.98);
+}
+
+.tab-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
